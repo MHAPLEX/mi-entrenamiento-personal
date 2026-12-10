@@ -149,7 +149,6 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
 .bnav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));z-index:100}
 .bnav button{background:none;border:0;color:var(--muted);font:500 12px Poppins,sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
 .bnav button.on{color:var(--green);font-weight:700}
-.cred-box{background:var(--bg);border:1px dashed var(--green-dim);border-radius:12px;padding:12px;margin:10px 0;font-size:13px}
 </style>
 </head>
 <body>
@@ -167,6 +166,7 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
   <input id="lUser" class="linput" type="text" placeholder="ID de alumno (ej. alumno1) o correo" autocomplete="username" autocapitalize="none">
   <input id="lPass" class="linput" type="password" placeholder="Contraseña" autocomplete="current-password">
   <button id="lBtn" class="primary">Iniciar sesión</button>
+  <button id="lRegBtn" class="ghost" style="width:100%;margin-top:10px;font-size:13px;border-color:var(--green-dim);color:var(--green)" hidden>Activar mi cuenta de Entrenador ahora ✓</button>
   <p id="lErr" style="color:#e06b6b;font-size:12px;margin-top:12px" hidden></p>
 </div>
 
@@ -276,7 +276,7 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
       <div class="field name"><input id="fName" type="text" placeholder="Nombre completo del alumno" maxlength="24"></div>
       <div class="row" style="margin-bottom:8px">
         <label class="mini">ID de acceso (sin espacios)<input id="fLoginId" type="text" placeholder="ej. alumno1" autocapitalize="none"></label>
-        <label class="mini">Contraseña (mín. 6 letras/núm)<input id="fLoginPass" type="text" placeholder="ej. gym2026"></label>
+        <label class="mini">Contraseña (mín. 8 caract. + símbolo)<input id="fLoginPass" type="text" placeholder="ej. Gym2026!"></label>
       </div>
       <div class="row" style="margin-bottom:8px">
         <button class="primary" id="btnCreateAccount" style="padding:12px;font-size:13px">Activar cuenta en Firebase ✓</button>
@@ -413,11 +413,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebas
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
-// =========================================================================
-// TU CORREO DE ENTRENADOR YA CONFIGURADO:
-// =========================================================================
 const ADMIN_EMAIL = "flaviosaavedrayape@gmail.com";
-const ID_DOMAIN = "@flaviofit.app"; // Dominio interno para convertir IDs cortos (ej. alumno1 -> alumno1@flaviofit.app)
+const ID_DOMAIN = "@flaviofit.app";
 const MAX_ALUMNOS = 20;
 
 const firebaseConfig = {
@@ -432,7 +429,6 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-// App secundaria aislada para crear cuentas de alumnos sin cerrar tu sesión de entrenador
 const secondaryApp = initializeApp(firebaseConfig, "SecondaryCreator");
 const secondaryAuth = getAuth(secondaryApp);
 
@@ -470,7 +466,7 @@ const DEFAULT_RULES=[
 
 let state = {
   sel: 1, nextId: 2,
-  clients: [{id:1, name:'Alumno 1', loginId:'alumno1', loginPass:'gym2026', accountCreated:false, routine:'', routineChecks:{}, base:12, owed:0, done:0, halfs:0, log:[], sess:[], abs:[], trip:null, end:'', prof:{sex:'',age:'',w:'',h:'',gw:'',obj:'',freq:'3',nut:''}, wlog:[], packs:[], fixed:[]}],
+  clients: [{id:1, name:'Alumno 1', loginId:'alumno1', loginPass:'Gym2026!', accountCreated:false, routine:'', routineChecks:{}, base:12, owed:0, done:0, halfs:0, log:[], sess:[], abs:[], trip:null, end:'', prof:{sex:'',age:'',w:'',h:'',gw:'',obj:'',freq:'3',nut:''}, wlog:[], packs:[], fixed:[]}],
   rules: DEFAULT_RULES.slice(),
   price: {abono:1200, sesiones:12, derecho:200},
   trainer: {name:'Flavio Saavedra', title:'Entrenador Personal', gym:'Mi Entrenamiento Personal'},
@@ -485,7 +481,7 @@ function normalizeState(s){
     if(!c.prof) c.prof={sex:'',age:'',w:'',h:'',gw:'',obj:'',freq:'3',nut:''};
     if(!c.wlog) c.wlog=[]; if(!c.packs) c.packs=[]; if(!c.fixed) c.fixed=[];
     if(!c.loginId) c.loginId='alumno'+(idx+1);
-    if(!c.loginPass) c.loginPass='gym2026';
+    if(!c.loginPass) c.loginPass='Gym2026!';
     if(c.accountCreated===undefined) c.accountCreated=false;
     if(!c.routine) c.routine=''; if(!c.routineChecks) c.routineChecks={};
   });
@@ -518,7 +514,38 @@ const toAuthEmail = userOrEmail => {
   return v.includes('@') ? v : cleanId(v) + ID_DOMAIN;
 };
 
-/* ---------- AUTENTICACIÓN (SOPORTA ID CORTO O CORREO) ---------- */
+/* ---------- AUTENTICACIÓN (CON AUTO-ACTIVACIÓN PARA ENTRENADOR) ---------- */
+$('lUser').oninput = () => {
+  const isCoach = $('lUser').value.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
+  $('lRegBtn').hidden = !isCoach;
+};
+
+$('lRegBtn').onclick = async () => {
+  const email = $('lUser').value.trim();
+  const pass = $('lPass').value;
+  if (email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return;
+  if (!pass || pass.length < 8) {
+    $('lErr').textContent = "Escribe una contraseña de al menos 8 caracteres (ej. Copernico2026!)";
+    $('lErr').hidden = false;
+    return;
+  }
+  $('lRegBtn').disabled = true; $('lRegBtn').textContent = "Activando cuenta…"; $('lErr').hidden = true;
+  try {
+    await createUserWithEmailAndPassword(auth, email, pass);
+  } catch (err) {
+    if (err.code === 'auth/email-already-in-use') {
+      $('lErr').textContent = "Tu cuenta ya existe. Si olvidaste la clave, usa el correo de restablecimiento de Gmail o pon una clave con símbolo (ej. Copernico2026!).";
+    } else if (err.code === 'auth/weak-password' || err.code === 'auth/password-does-not-meet-requirements') {
+      $('lErr').textContent = "Firebase pide mayúscula, minúscula, número y un símbolo (ej. Copernico2026!)";
+    } else {
+      $('lErr').textContent = "Error: " + err.message;
+    }
+    $('lErr').hidden = false;
+  } finally {
+    $('lRegBtn').disabled = false; $('lRegBtn').textContent = "Activar mi cuenta de Entrenador ahora ✓";
+  }
+};
+
 $('lBtn').onclick = async () => {
   const rawUser = $('lUser').value.trim();
   const pass = $('lPass').value;
@@ -527,7 +554,12 @@ $('lBtn').onclick = async () => {
   try {
     await signInWithEmailAndPassword(auth, toAuthEmail(rawUser), pass);
   } catch(err) {
-    $('lErr').textContent = "ID o contraseña incorrectos. Verifica con tu entrenador.";
+    if (rawUser.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+      $('lRegBtn').hidden = false;
+      $('lErr').textContent = "Contraseña incorrecta o cuenta aún no creada. Si aún no la creaste, toca el botón verde de abajo.";
+    } else {
+      $('lErr').textContent = "ID o contraseña incorrectos. Verifica con tu entrenador.";
+    }
     $('lErr').hidden = false;
   } finally {
     $('lBtn').disabled = false; $('lBtn').textContent = "Iniciar sesión";
@@ -588,12 +620,11 @@ $('btnCreateAccount').onclick = async () => {
     toast("El ID debe tener al menos 3 letras/números");
     return;
   }
-  if (!pass || pass.length < 6) {
-    toast("La contraseña debe tener al menos 6 caracteres");
+  if (!pass || pass.length < 8) {
+    toast("Usa al menos 8 caracteres con mayúscula, número y símbolo (ej. Gym2026!)");
     return;
   }
 
-  // Verificar que otro alumno no use el mismo ID
   const dup = state.clients.find(x => x.id !== c.id && cleanId(x.loginId) === idClean);
   if (dup) {
     toast("Ese ID ya lo usa " + dup.name);
@@ -621,6 +652,8 @@ $('btnCreateAccount').onclick = async () => {
       await persist();
       renderAdmin();
       toast("ID vinculado correctamente ✓");
+    } else if (err.code === 'auth/password-does-not-meet-requirements' || err.code === 'auth/weak-password') {
+      toast("La clave debe tener mayúscula, número y símbolo (ej. Gym2026!)");
     } else {
       console.error(err);
       toast("Error al crear cuenta: " + err.message);
@@ -856,7 +889,7 @@ function addClient(){
     id: numAlumno,
     name: 'Alumno ' + numAlumno,
     loginId: 'alumno' + numAlumno,
-    loginPass: 'gym' + (2025 + numAlumno),
+    loginPass: 'Gym' + (2025 + numAlumno) + '!',
     accountCreated: false,
     routine: '',
     routineChecks: {},
