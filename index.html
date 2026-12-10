@@ -40,8 +40,6 @@ summary{cursor:pointer;padding:12px 0;font-size:14px;font-weight:500;color:var(-
 .field input,.field select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font:400 15px Poppins,sans-serif}
 .field.name{grid-template-columns:1fr}
 .field.pf{grid-template-columns:1fr 1.4fr}
-#fallback{display:block;width:100%;margin-top:16px;border-radius:16px}
-#fallbackNote{font-size:13px;color:var(--muted);text-align:center;margin-top:16px}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--card);border:1px solid var(--green-dim);color:var(--text);padding:11px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:9999}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .tabs{display:flex;overflow-x:auto;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:16px}
@@ -53,16 +51,6 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
 .hint{font-size:12px;color:var(--muted);margin:8px 2px 12px}
 .dlab{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
 .dlab input{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 10px;font:400 14px Poppins,sans-serif}
-#pagesA canvas,#pagesN canvas{border-radius:6px;margin-bottom:12px;background:#fff}
-#printSheet{display:none}
-@media print{
-  @page{size:A4;margin:0}
-  html,body,:root{background:#fff!important;padding:0!important}
-  main,#toast,#summary{display:none!important}
-  #printSheet{display:block!important}
-  #printSheet img{display:block;width:210mm;height:297mm;page-break-after:always;break-after:page}
-  #printSheet img:last-child{page-break-after:auto;break-after:auto}
-}
 .wrap{display:flex;gap:20px;justify-content:center;align-items:flex-start;max-width:900px;margin:0 auto;padding:0 16px}
 .wrap main{flex:0 1 460px;min-width:0;margin:0;padding:20px 0 40px}
 #summary{order:2;flex:0 0 300px;position:sticky;top:14px;margin-top:20px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:4px 14px 10px}
@@ -74,8 +62,8 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
 .sr-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .sr-name{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sr-st{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);flex:none}
-.sr-st.act,.sr-st.ok{color:var(--green);border-color:var(--green)}
-.sr-st.trip,.sr-st.trip2{color:#5b9dff;border-color:#5b9dff}
+.sr-st.act{color:var(--green);border-color:var(--green)}
+.sr-st.trip{color:#5b9dff;border-color:#5b9dff}
 .sr-st.ren{background:var(--green);color:#06150c;border-color:var(--green)}
 .sr-st.near{color:#d9962b;border-color:#d9962b}
 .sr-bar{height:6px;border-radius:99px;background:var(--line);margin:8px 0 6px;overflow:hidden}
@@ -100,40 +88,21 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
 .rcell span{font-size:11px;color:var(--muted);line-height:1.2;display:block}
 .rdet{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px;margin-top:6px}
 .rdet h3{margin:0;font-size:17px}
-.rkv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
-.rkv span:first-child{color:var(--muted);flex:none}
 .rbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .groups{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
 .grp{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:12px 4px;border-radius:12px;font:600 14px Poppins,sans-serif;cursor:pointer}
 .grp.on{background:var(--green);border-color:var(--green);color:#06150c}
 .ytext{margin-top:14px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px}
 .ytext p{font-size:14px;line-height:1.55;margin:0 0 10px}
-.ytext p.dis{font-size:12px;color:var(--muted)}
 .alertb{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--green);background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:13px;line-height:1.4}
 .alertb.near{border-color:#d9962b}
-.alertb button{flex:none;padding:9px 12px;font-size:12px}
-.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
-.tbtn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:12px 8px;font:500 13px Poppins,sans-serif;cursor:pointer;text-align:center}
-.tbtn.on{background:var(--green);border-color:var(--green);color:#06150c}
 .tpanel{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px;display:grid;gap:10px}
-.tpanel h3{margin:0;font-size:17px}
-.tpanel .hint{text-align:left;margin:0}
-.tpanel .field{margin:0}
-.tbig{font:700 54px Poppins,sans-serif;text-align:center;margin:4px 0;color:var(--green);font-variant-numeric:tabular-nums}
-.tres{border-top:1px solid var(--line);padding-top:10px;font-size:14px;line-height:1.7}
-.tres b{color:var(--green)}
-.trow{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.slot{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;display:grid;gap:8px;background:var(--card)}
-.slotrow{display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:6px}
-.slot input,.slot select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px;font:400 13px Poppins,sans-serif}
-.slot .bar{display:flex;justify-content:flex-end}
+.slot{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;background:var(--card)}
 .dayrow{display:flex;gap:6px;margin:8px 0}
 .dbtn{flex:1;padding:10px 0;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:10px;font:600 12px Poppins,sans-serif;cursor:pointer}
 .dbtn.on{background:var(--green);border-color:var(--green);color:#06150c}
 .fxrow{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:8px 0;font-size:13px}
 [hidden]{display:none!important}
-
-/* --- LOGIN & VISTA ALUMNO (IPHONE APP) --- */
 #loginScreen{max-width:420px;margin:60px auto;padding:28px 22px;background:var(--card);border:1px solid var(--line);border-radius:22px;text-align:center}
 #loginScreen h2{margin:8px 0 6px;font-size:22px;font-weight:700;color:var(--text)}
 #loginScreen p{font-size:13px;color:var(--muted);margin:0 0 22px}
@@ -153,12 +122,10 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
 </head>
 <body>
 
-<!-- PANTALLA DE CARGA INICIAL -->
 <div id="loadingScreen" style="text-align:center;padding:120px 20px;color:var(--muted);font-size:14px">
   Conectando con Mi Entrenamiento Personal…
 </div>
 
-<!-- PANTALLA DE LOGIN (SOPORTA ID CORTO PARA ALUMNOS O CORREO PARA ENTRENADOR) -->
 <div id="loginScreen" hidden>
   <div style="font-size:11px;letter-spacing:.25em;color:var(--green);font-weight:600">BIENVENIDO A</div>
   <h2>Mi Entrenamiento Personal</h2>
@@ -166,11 +133,9 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
   <input id="lUser" class="linput" type="text" placeholder="ID de alumno (ej. alumno1) o correo" autocomplete="username" autocapitalize="none">
   <input id="lPass" class="linput" type="password" placeholder="Contraseña" autocomplete="current-password">
   <button id="lBtn" class="primary">Iniciar sesión</button>
-  <button id="lRegBtn" class="ghost" style="width:100%;margin-top:10px;font-size:13px;border-color:var(--green-dim);color:var(--green)" hidden>Activar mi cuenta de Entrenador ahora ✓</button>
   <p id="lErr" style="color:#e06b6b;font-size:12px;margin-top:12px;line-height:1.4" hidden></p>
 </div>
 
-<!-- VISTA DEL ALUMNO (ESTILO APP IPHONE) -->
 <div id="studentApp" hidden style="max-width:460px;margin:0 auto;padding:16px 16px 90px">
   <div class="topbar">
     <div>
@@ -180,23 +145,20 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
     <button id="stLogout" class="ghost" style="padding:8px 12px;font-size:12px">Salir</button>
   </div>
 
-  <!-- TAB ALUMNO 1: PROGRESO -->
   <div id="stTabProg">
     <div id="stNextBox" class="alertb" style="margin-bottom:14px"></div>
     <canvas id="stCv" width="1080" height="1350"></canvas>
     <div class="routine-card">
-      <h3><span>📋 Rutina / Ejercicios de hoy</span><span id="stDateTag" style="font-size:11px;color:var(--muted)"></span></h3>
+      <h3><span>📋 Rutina / Ejercicios de hoy</span></h3>
       <div id="stRoutineList" class="routine-body">Tu entrenador aún no ha cargado ejercicios para hoy.</div>
     </div>
   </div>
 
-  <!-- TAB ALUMNO 2: CALENDARIO -->
   <div id="stTabCal" hidden>
     <div class="row" style="margin-bottom:12px"><button class="ghost" id="stCalPrev">‹ Mes anterior</button><button class="ghost" id="stCalNext">Mes siguiente ›</button></div>
     <canvas id="stCvK" width="1080" height="1350"></canvas>
   </div>
 
-  <!-- TAB ALUMNO 3: HISTORIAL Y HORARIO -->
   <div id="stTabHist" hidden>
     <div class="rdet">
       <h3>Mi horario fijo</h3>
@@ -215,7 +177,6 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
   </nav>
 </div>
 
-<!-- VISTA DEL ENTRENADOR (PANEL COMPLETO SIN FRASES, MÁX 20 ALUMNOS) -->
 <div id="adminApp" class="wrap" hidden>
 <aside id="summary"><details id="sumBox" open><summary>Resumen general (<span id="cupoBadge">0/20</span>)</summary>
   <p class="sum-top" id="sumTop"></p>
@@ -237,7 +198,7 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
   <details id="prof" style="margin:0 0 14px"><summary>Entrenador: <b id="profSum">Flavio Saavedra</b></summary>
     <div class="field name"><input id="tName" type="text" maxlength="32" placeholder="Tu nombre y apellido"></div>
     <div class="field name"><input id="tGym" type="text" maxlength="40" placeholder="Gimnasio o sede"></div>
-    <div class="field name"><input id="tTitle" type="text" maxlength="40" placeholder="Tu cargo (ej. Entrenador personal)"></div>
+    <div class="field name"><input id="tTitle" type="text" maxlength="40" placeholder="Tu cargo"></div>
   </details>
 
   <div class="groups"><button class="grp on" id="gA">Clientes</button><button class="grp" id="gB">Documentos</button><button class="grp" id="gC">Herramientas</button></div>
@@ -261,16 +222,13 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
     <div class="rbig"><div class="rpct" id="rPct">—</div><div class="rlabel">avance general de los clientes activos</div><div class="rsub" id="rSub"></div><div class="rgrid" id="rGrid"></div></div>
     <button class="ghost" id="rAdd" style="width:100%;margin-bottom:12px">＋ Agregar alumno (máx. 20)</button>
     <div id="rList"></div>
-    <div class="rdet" id="rDetail"></div>
     <div class="rbtns"><button class="ghost" id="rGoC">Abrir contador</button><button class="ghost" id="rGoX">Cuadro de cumplimiento</button></div>
   </section>
 
   <section id="vC" hidden>
-    <div id="cAlert"></div>
     <div id="cNext" class="logstats" style="margin-bottom:10px"></div>
     <div class="row" style="margin-bottom:12px"><button class="ghost" id="addC">＋ Agregar alumno</button><button class="ghost" id="delC" style="color:#e06b6b;border-color:#4a1f1f">Eliminar alumno</button></div>
 
-    <!-- CREAR CREDENCIALES (ID + CONTRASEÑA) PARA EL ALUMNO DIRECTAMENTE DESDE AQUÍ -->
     <details open style="margin:0 0 14px;border-color:var(--green-dim)">
       <summary style="color:var(--green);font-weight:600">🔑 Crear / Ver ID y Contraseña del alumno</summary>
       <div class="field name"><input id="fName" type="text" placeholder="Nombre completo del alumno" maxlength="24"></div>
@@ -285,7 +243,6 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
       <p id="credStatus" class="hint" style="margin-top:4px"></p>
     </details>
 
-    <!-- ASIGNAR RUTINA / EJERCICIOS DEL DÍA -->
     <details open style="margin:0 0 14px;border-color:var(--green-dim)">
       <summary style="color:var(--green);font-weight:600">📋 Ejercicios del día (visible en el iPhone del alumno)</summary>
       <p class="hint" style="margin-top:0">Escribe un ejercicio por línea. El alumno lo verá al instante y podrá ir marcando los que complete.</p>
@@ -303,8 +260,8 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
     <canvas id="cv" width="1080" height="1350"></canvas>
     <div class="actions">
       <label class="dlab">Fecha de la sesión<input type="date" id="dDate"></label>
-      <div class="row" style="margin:0"><label class="mini">Hora de entrenamiento<input id="dHora" type="time"></label><label class="mini">Enfoque / Grupo<input id="dEnt" type="text" list="entList" maxlength="30" placeholder="Ej. Pierna"></label></div>
-      <label class="mini">Motivo (si falta o pide permiso)<input id="dMot" type="text" maxlength="60" placeholder="Motivo de la ausencia"></label>
+      <div class="row" style="margin:0"><label class="mini">Hora<input id="dHora" type="time"></label><label class="mini">Enfoque<input id="dEnt" type="text" list="entList" maxlength="30" placeholder="Ej. Pierna"></label></div>
+      <label class="mini">Motivo (si falta)<input id="dMot" type="text" maxlength="60" placeholder="Motivo de la ausencia"></label>
       <datalist id="entList"><option value="Pierna"><option value="Glúteo"><option value="Pecho"><option value="Espalda"><option value="Hombros y brazos"><option value="Full body"><option value="Cardio"><option value="Core"></datalist>
       <button class="primary" id="plus">+1 día (Marcar sesión completada)</button>
       <button class="half" id="half">Falta · descuenta sesión</button>
@@ -314,14 +271,13 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
         <button class="ghost" id="minus">Deshacer último</button>
         <button class="ghost" id="saveOnly">Guardar imagen</button>
       </div>
-      <div class="row"><button class="ghost" id="copyC" style="padding:14px 8px;font-size:13px">Copiar imagen</button><button class="ghost" id="shareC" style="padding:14px 8px;font-size:13px">Compartir WhatsApp</button></div>
     </div>
 
     <details id="tripBox" style="margin:14px 0 12px"><summary>Viaje o pausa · <span id="tripSum"></span></summary>
       <label class="field">Desde<input id="tFrom" type="date"></label>
       <label class="field">Regreso (opcional)<input id="tTo" type="date"></label>
-      <div class="field name"><input id="tNote" type="text" maxlength="40" placeholder="Motivo (viaje, salud, trabajo…)"></div>
-      <div class="row" style="margin-bottom:12px"><button class="ghost" id="tSave">Guardar pausa</button><button class="ghost" id="tClear">Ya volvió / quitar</button></div>
+      <div class="field name"><input id="tNote" type="text" maxlength="40" placeholder="Motivo"></div>
+      <div class="row" style="margin-bottom:12px"><button class="ghost" id="tSave">Guardar pausa</button><button class="ghost" id="tClear">Quitar pausa</button></div>
     </details>
 
     <details id="logBox" open style="margin:0 0 12px"><summary>Registro y horarios · <span id="logSum"></span></summary>
@@ -332,7 +288,6 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
   <section id="vK" hidden>
     <div class="row" style="margin-bottom:12px"><button class="ghost" id="calPrev">‹ Mes anterior</button><button class="ghost" id="calNext">Mes siguiente ›</button></div>
     <canvas id="cvK" width="1080" height="1350"></canvas>
-    <div class="actions"><button class="primary" id="saveK">Guardar imagen del calendario</button><div class="row"><button class="ghost" id="copyK" style="padding:14px 8px;font-size:13px">Copiar imagen</button><button class="ghost" id="shareK" style="padding:14px 8px;font-size:13px">Compartir WhatsApp</button></div></div>
   </section>
 
   <section id="vH" hidden>
@@ -340,28 +295,26 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
     <label class="field pf">Fecha<input id="hDate" type="date"></label>
     <div id="hLabel" class="logstats" style="margin:8px 0"></div>
     <div id="hSlots"></div>
-    <div class="row"><button class="ghost" id="hAdd">＋ Agregar bloque</button><button class="primary" id="hGen" style="padding:12px 6px;font-size:13px">Generar desde horarios fijos</button></div>
+    <div class="row"><button class="ghost" id="hAdd">＋ Agregar bloque</button><button class="primary" id="hGen" style="padding:12px 6px;font-size:13px">Generar desde fijos</button></div>
     <details open style="margin-top:10px"><summary>Horario fijo del alumno seleccionado</summary>
       <div id="fxList"></div>
       <div class="dayrow" id="fxDays"></div>
-      <div class="row"><label class="mini">Hora de inicio<input id="fxT" type="time" value="07:00"></label><label class="mini">Duración<select id="fxM"><option value="45">45 min</option><option value="60" selected>60 min</option><option value="90">90 min</option></select></label></div>
+      <div class="row"><label class="mini">Hora<input id="fxT" type="time" value="07:00"></label><label class="mini">Duración<select id="fxM"><option value="45">45 min</option><option value="60" selected>60 min</option><option value="90">90 min</option></select></label></div>
       <button class="ghost" id="fxAdd" style="width:100%;margin:8px 0">Agregar horario fijo</button>
     </details>
-    <canvas id="cvH" width="1080" height="1920" style="margin-top:12px"></canvas>
-    <div class="actions"><button class="primary" id="hSave">Guardar imagen</button></div>
+    <canvas id="cvH" width="1080" height="1350" style="margin-top:12px"></canvas>
   </section>
 
   <section id="vY" hidden>
-    <div id="yAlert"></div>
     <details open><summary>Datos físicos del alumno</summary>
       <label class="field pf">Sexo<select id="pSexo"><option value="">—</option><option value="F">Femenino</option><option value="M">Masculino</option></select></label>
-      <label class="field pf">Edad (años)<input id="pEdad" type="number" min="5" max="99"></label>
-      <label class="field pf">Peso actual (kg)<input id="pPeso" type="number" min="20" max="300" step="0.1"></label>
-      <label class="field pf">Talla (cm)<input id="pTalla" type="number" min="100" max="230"></label>
-      <label class="field pf">Peso objetivo (kg)<input id="pGP" type="number" min="20" max="300" step="0.1"></label>
-      <label class="field pf">Objetivo<select id="pObj"><option value="">—</option><option value="bajar">Bajar de peso</option><option value="masa">Ganar masa muscular</option><option value="recomp">Recomposición corporal</option><option value="fuerza">Control de fuerza</option><option value="salud">Salud general</option></select></label>
-      <label class="field pf">Sesiones/semana<input id="pFreq" type="number" min="1" max="7"></label>
-      <label class="field pf">Alimentación<select id="pNut"><option value="">—</option><option value="plan">Sigue plan nutricional</option><option value="cuida">Cuida lo que come</option><option value="ninguno">Sin control</option></select></label>
+      <label class="field pf">Edad<input id="pEdad" type="number"></label>
+      <label class="field pf">Peso actual (kg)<input id="pPeso" type="number" step="0.1"></label>
+      <label class="field pf">Talla (cm)<input id="pTalla" type="number"></label>
+      <label class="field pf">Peso objetivo (kg)<input id="pGP" type="number" step="0.1"></label>
+      <label class="field pf">Objetivo<select id="pObj"><option value="">—</option><option value="bajar">Bajar de peso</option><option value="masa">Ganar masa muscular</option><option value="recomp">Recomposición</option><option value="fuerza">Fuerza</option><option value="salud">Salud</option></select></label>
+      <label class="field pf">Sesiones/semana<input id="pFreq" type="number"></label>
+      <label class="field pf">Alimentación<select id="pNut"><option value="">—</option><option value="plan">Plan nutricional</option><option value="cuida">Cuida lo que come</option><option value="ninguno">Sin control</option></select></label>
     </details>
     <canvas id="cvY" width="1080" height="1760" style="margin-top:12px"></canvas>
     <div id="yText" class="ytext"></div>
@@ -370,7 +323,6 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
   <section id="vX" hidden>
     <canvas id="cvX" width="1080" height="1350"></canvas>
     <div class="actions">
-      <button class="primary" id="xSave">Guardar imagen</button>
       <div class="row"><button class="ghost" id="xEnd">Finalizar personalizado</button><button class="ghost" id="xReopen">Reabrir</button></div>
     </div>
     <details open style="margin-top:12px"><summary>Mensaje de agradecimiento</summary>
@@ -378,14 +330,9 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
     </details>
   </section>
 
-  <section id="vN" hidden>
-    <div id="pagesN"></div>
-    <div class="actions"><button class="primary" id="pdfN">Descargar PDF Anamnesis</button></div>
-  </section>
-
+  <section id="vN" hidden><div id="pagesN"></div></section>
   <section id="vA" hidden>
     <div id="pagesA"></div>
-    <div class="actions"><button class="primary" id="pdfA">Descargar PDF Acuerdo</button></div>
     <details open><summary>Precios del paquete</summary>
       <label class="field">Abono (S/)<input id="pAbono" type="number"></label>
       <label class="field">Sesiones<input id="pSes" type="number"></label>
@@ -393,27 +340,18 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
     </details>
     <details style="margin-top:12px"><summary>Editar cláusulas</summary><textarea id="tRules" style="min-height:240px"></textarea></details>
   </section>
-
-  <section id="vT" hidden>
-    <div id="tGrid" class="tgrid"></div>
-    <div id="tPanel" class="tpanel"></div>
-  </section>
-
-  <div id="fallbackNote" hidden>Mantén presionada la imagen para guardarla en tu galería.</div>
-  <img id="fallback" alt="Imagen de progreso" hidden>
+  <section id="vT" hidden><div id="tPanel" class="tpanel"></div></section>
 </main>
 </div>
 
 <div id="toast"></div>
-<div id="printSheet"></div>
 
-<!-- FIREBASE SDK & LÓGICA PRINCIPAL -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
-const ADMIN_EMAILS = ["fc.flaviocesar@outlook.es", "fc.flaviocesa@outlook.es", "flaviosaavedrayape@gmail.com"];
+const ADMIN_EMAILS = ["fc.flaviocesar@outlook.es", "flaviosaavedrayape@gmail.com"];
 const ID_DOMAIN = "@flaviofit.app";
 const MAX_ALUMNOS = 20;
 
@@ -431,11 +369,9 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const secondaryApp = initializeApp(firebaseConfig, "SecondaryCreator");
 const secondaryAuth = getAuth(secondaryApp);
-
 const db = getFirestore(app);
 const STATE_DOC = doc(db, "sistema", "datos_generales");
 
-/* ---------- UTILIDADES Y TEMAS ---------- */
 let BG='#0a0a0a',GREEN='#2ed573',GREEN_DIM='#186e3e',GRAY='#5c605e',LIGHT='#ebf0ed',CARD='#121413',FRAME='#20241f',PEND='#343836',SUB='#7b817e',BR1='#a3aaa6',BR2='#585d5a',GLOW='46,213,115';
 const THEMES={
  oscuro:{n:'Oscuro',BG:'#0a0a0a',GREEN:'#2ed573',GREEN_DIM:'#186e3e',GRAY:'#5c605e',LIGHT:'#ebf0ed',CARD:'#121413',FRAME:'#20241f',PEND:'#343836',SUB:'#7b817e',BR1:'#a3aaa6',BR2:'#585d5a',GLOW:'46,213,115'},
@@ -454,14 +390,10 @@ let isAdmin = false;
 let unsubFirestore = null;
 
 const DEFAULT_RULES=[
- '> Este acuerdo nos ayuda a tener claras las reglas desde el inicio. Lo firmamos con respeto y constancia.',
- '## El servicio',
- 'Servicio: entrenamiento personalizado en sesiones de 60 minutos, con plan a medida, corrección de técnica y seguimiento en la app.',
- '## Inversión',
- 'Abono: {abono} por {sesiones} sesiones. Derecho de personalizado ({derecho}) incluido en el abono.',
- '## Asistencia y avisos',
- 'Avisos: toda reprogramación se avisa con al menos 12 horas de anticipación.',
- 'Falta o aviso tardío: si no se asiste o avisa con menos de 12 horas, se descuenta la sesión completa.'
+ '> Este acuerdo nos ayuda a tener claras las reglas desde el inicio.',
+ 'Servicio: entrenamiento personalizado en sesiones de 60 minutos.',
+ 'Abono: {abono} por {sesiones} sesiones. Derecho ({derecho}) incluido.',
+ 'Avisos: toda reprogramación se avisa con al menos 12 horas de anticipación.'
 ];
 
 let state = {
@@ -493,12 +425,8 @@ function normalizeState(s){
 }
 
 async function persist(){
-  try {
-    await setDoc(STATE_DOC, state);
-  } catch(e) {
-    console.error("Error guardando en Firebase:", e);
-    toast("Error de red al guardar en la nube");
-  }
+  try { await setDoc(STATE_DOC, state); }
+  catch(e) { console.error(e); toast("Error de red al guardar en Firestore"); }
 }
 
 const cur=()=>state.clients.find(c=>c.id===state.sel)||state.clients[0];
@@ -507,44 +435,12 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const dm=d=>d.slice(8,10)+'/'+d.slice(5,7);
 const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2500);}
-
 const cleanId = raw => (raw || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
 const toAuthEmail = userOrEmail => {
   const v = (userOrEmail || '').trim().toLowerCase();
   return v.includes('@') ? v : cleanId(v) + ID_DOMAIN;
 };
 const isAdminEmail = e => ADMIN_EMAILS.includes((e || '').trim().toLowerCase());
-
-/* ---------- AUTENTICACIÓN CON DIAGNÓSTICO CLARO ---------- */
-$('lUser').oninput = () => {
-  $('lRegBtn').hidden = !isAdminEmail($('lUser').value);
-};
-
-$('lRegBtn').onclick = async () => {
-  const email = $('lUser').value.trim();
-  const pass = $('lPass').value;
-  if (!isAdminEmail(email)) return;
-  if (!pass || pass.length < 8) {
-    $('lErr').textContent = "Escribe una contraseña de al menos 8 caracteres (ej. Copernico2026!)";
-    $('lErr').hidden = false;
-    return;
-  }
-  $('lRegBtn').disabled = true; $('lRegBtn').textContent = "Activando cuenta…"; $('lErr').hidden = true;
-  try {
-    await createUserWithEmailAndPassword(auth, email, pass);
-  } catch (err) {
-    if (err.code === 'auth/email-already-in-use') {
-      $('lErr').textContent = "Tu cuenta ya existe. Presiona el botón verde grande 'Iniciar sesión'.";
-    } else if (err.code === 'auth/unauthorized-domain') {
-      $('lErr').textContent = "Falta autorizar el dominio en Firebase: Authentication > Configuración > Dominios autorizados > Agregar 'mhaplex.github.io'";
-    } else {
-      $('lErr').textContent = "Error Firebase (" + err.code + "): " + err.message;
-    }
-    $('lErr').hidden = false;
-  } finally {
-    $('lRegBtn').disabled = false; $('lRegBtn').textContent = "Activar mi cuenta de Entrenador ahora ✓";
-  }
-};
 
 $('lBtn').onclick = async () => {
   const rawUser = $('lUser').value.trim();
@@ -554,18 +450,7 @@ $('lBtn').onclick = async () => {
   try {
     await signInWithEmailAndPassword(auth, toAuthEmail(rawUser), pass);
   } catch(err) {
-    if (err.code === 'auth/unauthorized-domain') {
-      $('lErr').textContent = "Falta autorizar mhaplex.github.io en Firebase (Authentication > Configuración > Dominios autorizados).";
-    } else if (err.code === 'auth/invalid-credential' || err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password') {
-      if (isAdminEmail(rawUser)) {
-        $('lRegBtn').hidden = false;
-        $('lErr').textContent = "El usuario '" + rawUser + "' no coincide con la clave en Firebase. Verifica que el correo sea exacto (ej. fc.flaviocesar@outlook.es) o toca el botón verde de abajo para crearlo.";
-      } else {
-        $('lErr').textContent = "ID o contraseña incorrectos. Verifica con tu entrenador.";
-      }
-    } else {
-      $('lErr').textContent = "Error Firebase (" + err.code + "): " + err.message;
-    }
+    $('lErr').textContent = "Error (" + err.code + "): " + err.message;
     $('lErr').hidden = false;
   } finally {
     $('lBtn').disabled = false; $('lBtn').textContent = "Iniciar sesión";
@@ -578,91 +463,47 @@ $('stLogout').onclick = () => signOut(auth);
 onAuthStateChanged(auth, (user) => {
   $('loadingScreen').hidden = true;
   if (unsubFirestore) { unsubFirestore(); unsubFirestore = null; }
-
   if (!user) {
-    currentUser = null;
-    $('adminApp').hidden = true;
-    $('studentApp').hidden = true;
-    $('loginScreen').hidden = false;
-    return;
+    currentUser = null; $('adminApp').hidden = true; $('studentApp').hidden = true; $('loginScreen').hidden = false; return;
   }
-
-  currentUser = user;
-  $('loginScreen').hidden = true;
+  currentUser = user; $('loginScreen').hidden = true;
   isAdmin = isAdminEmail(user.email);
 
   unsubFirestore = onSnapshot(STATE_DOC, (snap) => {
-    if (snap.exists()) {
-      state = normalizeState(snap.data());
-    } else if (isAdmin) {
-      persist();
-    }
-
+    if (snap.exists()) state = normalizeState(snap.data());
+    else if (isAdmin) persist();
     GYM = (state.trainer.gym || '').trim() || 'Mi Entrenamiento Personal';
     setImgTheme(state.imgTheme || 'oscuro');
-
-    if (isAdmin) {
-      $('studentApp').hidden = true;
-      $('adminApp').hidden = false;
-      renderAdmin();
-    } else {
-      $('adminApp').hidden = true;
-      $('studentApp').hidden = false;
-      renderStudentView();
-    }
+    if (isAdmin) { $('studentApp').hidden = true; $('adminApp').hidden = false; renderAdmin(); }
+    else { $('adminApp').hidden = true; $('studentApp').hidden = false; renderStudentView(); }
   }, (err) => {
     console.error(err);
-    toast("No se pudo conectar con Firestore. Revisa las reglas en Firebase.");
+    toast("Revisa las reglas de Firestore en Firebase.");
   });
 });
 
-/* ---------- CREAR CUENTA DE ALUMNO DESDE EL PANEL (ID + CONTRASEÑA) ---------- */
 $('btnCreateAccount').onclick = async () => {
   const c = cur();
   const idClean = cleanId($('fLoginId').value);
   const pass = $('fLoginPass').value.trim();
-
-  if (!idClean || idClean.length < 3) {
-    toast("El ID debe tener al menos 3 letras/números");
-    return;
-  }
-  if (!pass || pass.length < 8) {
-    toast("Usa al menos 8 caracteres con mayúscula, número y símbolo (ej. Gym2026!)");
-    return;
-  }
-
+  if (!idClean || idClean.length < 3) { toast("El ID debe tener al menos 3 letras/números"); return; }
+  if (!pass || pass.length < 8) { toast("Usa al menos 8 caracteres con mayúscula, número y símbolo (ej. Gym2026!)"); return; }
   const dup = state.clients.find(x => x.id !== c.id && cleanId(x.loginId) === idClean);
-  if (dup) {
-    toast("Ese ID ya lo usa " + dup.name);
-    return;
-  }
+  if (dup) { toast("Ese ID ya lo usa " + dup.name); return; }
 
-  const btn = $('btnCreateAccount');
-  btn.disabled = true; btn.textContent = "Activando…";
-
+  const btn = $('btnCreateAccount'); btn.disabled = true; btn.textContent = "Activando…";
   try {
-    const emailForFirebase = idClean + ID_DOMAIN;
-    await createUserWithEmailAndPassword(secondaryAuth, emailForFirebase, pass);
+    await createUserWithEmailAndPassword(secondaryAuth, idClean + ID_DOMAIN, pass);
     await signOut(secondaryAuth);
-    c.loginId = idClean;
-    c.loginPass = pass;
-    c.accountCreated = true;
-    await persist();
-    renderAdmin();
+    c.loginId = idClean; c.loginPass = pass; c.accountCreated = true;
+    await persist(); renderAdmin();
     toast("¡Cuenta activada! Ya puedes darle su ID y clave.");
   } catch (err) {
     if (err.code === 'auth/email-already-in-use') {
-      c.loginId = idClean;
-      c.loginPass = pass;
-      c.accountCreated = true;
-      await persist();
-      renderAdmin();
-      toast("ID vinculado correctamente ✓");
-    } else if (err.code === 'auth/password-does-not-meet-requirements' || err.code === 'auth/weak-password') {
-      toast("La clave debe tener mayúscula, número y símbolo (ej. Gym2026!)");
+      c.loginId = idClean; c.loginPass = pass; c.accountCreated = true;
+      await persist(); renderAdmin(); toast("ID vinculado correctamente ✓");
     } else {
-      console.error(err);
-      toast("Error al crear cuenta: " + err.message);
+      toast("Error (" + err.code + "): " + err.message);
     }
   } finally {
     btn.disabled = false; btn.textContent = "Activar cuenta en Firebase ✓";
@@ -673,14 +514,10 @@ $('btnCopyCreds').onclick = () => {
   const c = cur();
   const url = window.location.href.split('#')[0];
   const msg = `Hola ${c.name || ''}, aquí tienes tu acceso a *Mi Entrenamiento Personal*:\n\n🔗 Enlace: ${url}\n👤 ID: ${c.loginId}\n🔑 Contraseña: ${c.loginPass}\n\nÁbrelo en Safari (iPhone) y dale a Compartir > "Agregar a inicio" para tenerlo como app.`;
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(msg).then(() => toast("Acceso copiado para pegar en WhatsApp ✓"));
-  } else {
-    toast("ID: " + c.loginId + " | Clave: " + c.loginPass);
-  }
+  if (navigator.clipboard) navigator.clipboard.writeText(msg).then(() => toast("Acceso copiado para pegar en WhatsApp ✓"));
+  else toast("ID: " + c.loginId + " | Clave: " + c.loginPass);
 };
 
-/* ---------- DIBUJO DE TARJETAS EN CANVAS ---------- */
 function rrect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
 function spaced(ctx,text,cx,y,sp){ctx.textAlign='left';let w=-sp;for(const ch of text)w+=ctx.measureText(ch).width+sp;let x=cx-w/2;for(const ch of text){ctx.fillText(ch,x,y);x+=ctx.measureText(ch).width+sp;}}
 function paintBg(ctx,w,h){
@@ -699,14 +536,12 @@ function drawCounterOnCanvas(canvasEl, c){
   ctx.fillStyle=GREEN;ctx.font='500 22px '+FF;spaced(ctx,'MI ENTRENAMIENTO PERSONAL',W/2,108,5);
   ctx.fillRect(W/2-30,143,60,3);
   ctx.fillStyle=LIGHT;ctx.textAlign='center';ctx.font='300 72px '+FF;ctx.fillText((c.name||'').toUpperCase(),W/2,240);
-
   ctx.font='700 210px '+FF;const wn=ctx.measureText(fmt(done)).width;
   ctx.font='300 90px '+FF;const wt=ctx.measureText('/'+T).width;
   const x0=W/2-(wn+wt+6)/2;ctx.textAlign='left';
   ctx.shadowColor='rgba('+GLOW+',0.45)';ctx.shadowBlur=34;ctx.fillStyle=GREEN;ctx.font='700 210px '+FF;ctx.fillText(fmt(done),x0,400);ctx.shadowBlur=0;
   ctx.fillStyle=GRAY;ctx.font='300 90px '+FF;ctx.fillText('/'+T,x0+wn+6,432);
   ctx.font='400 20px '+FF;spaced(ctx,'SESIONES COMPLETADAS',W/2,515,5);
-
   let cols=T%4===0?4:5;while(Math.ceil(T/cols)>5)cols++;
   const rows=Math.ceil(T/cols);
   const r=Math.min(50,400/(2*rows+0.7*(rows-1)),820/(2*cols+0.7*(cols-1)));
@@ -720,9 +555,7 @@ function drawCounterOnCanvas(canvasEl, c){
       if(s&&s.f){ctx.strokeStyle=LIGHT;ctx.lineWidth=6*k;ctx.beginPath();ctx.moveTo(cx-14*k,cy-14*k);ctx.lineTo(cx+14*k,cy+14*k);ctx.moveTo(cx+14*k,cy-14*k);ctx.lineTo(cx-14*k,cy+14*k);ctx.stroke();}
       else{ctx.strokeStyle=BG;ctx.lineWidth=7*k;ctx.beginPath();ctx.moveTo(cx-20*k,cy+k);ctx.lineTo(cx-6*k,cy+15*k);ctx.lineTo(cx+22*k,cy-14*k);ctx.stroke();}
     }else{
-      const owed=i>=c.base;
-      ctx.lineWidth=3;ctx.strokeStyle=owed?GREEN_DIM:PEND;
-      ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();
+      const owed=i>=c.base;ctx.lineWidth=3;ctx.strokeStyle=owed?GREEN_DIM:PEND;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();
       ctx.fillStyle=owed?GREEN_DIM:GRAY;ctx.font='400 '+Math.round(30*k)+'px '+FF;ctx.textAlign='center';ctx.fillText(String(i+1),cx,cy+1);
     }
     if(s&&i<done){ctx.fillStyle=s.f?GREEN_DIM:SUB;ctx.font='400 '+Math.round(Math.max(12,Math.min(19,gap*0.55)))+'px '+FF;ctx.textAlign='center';ctx.fillText(dm(s.d),cx,cy+r+gap*0.55);}
@@ -760,55 +593,31 @@ function drawCalendarOnCanvas(canvasEl, c){
   brand(ctx);
 }
 
-/* ---------- VISTA DEL ALUMNO (IPHONE) ---------- */
 function renderStudentView(){
-  const loggedEmail = (currentUser.email || '').toLowerCase();
-  const loggedId = loggedEmail.split('@')[0];
+  const loggedId = (currentUser.email || '').toLowerCase().split('@')[0];
   const c = state.clients.find(x => cleanId(x.loginId) === loggedId);
-
-  if (!c) {
-    $('stWelcome').textContent = "ID no encontrado";
-    $('stNextBox').textContent = "Tu ID (" + loggedId + ") no está asignado a ningún alumno activo.";
-    $('stRoutineList').textContent = "Consulta con tu entrenador.";
-    return;
-  }
-
+  if (!c) { $('stWelcome').textContent = "ID no encontrado"; $('stNextBox').textContent = "Tu ID (" + loggedId + ") no está asignado."; return; }
   $('stWelcome').textContent = "Hola, " + (c.name || 'Alumno');
   const ns = nextSession(c);
   $('stNextBox').textContent = ns ? ('📅 Próxima sesión: ' + longDate(ns.d) + ' a las ' + fmt12(ns.s)) : '📅 Consulta tu horario con tu entrenador.';
+  drawCounterOnCanvas($('stCv'), c); drawCalendarOnCanvas($('stCvK'), c);
 
-  drawCounterOnCanvas($('stCv'), c);
-  drawCalendarOnCanvas($('stCvK'), c);
-
-  const rBox = $('stRoutineList');
-  rBox.textContent = '';
+  const rBox = $('stRoutineList'); rBox.textContent = '';
   const lines = (c.routine || '').split('\n').map(l => l.trim()).filter(Boolean);
-  if (!lines.length) {
-    rBox.textContent = "Tu entrenador aún no ha cargado ejercicios para hoy.";
-  } else {
-    const td = today();
-    if (!c.routineChecks[td]) c.routineChecks[td] = {};
+  if (!lines.length) rBox.textContent = "Tu entrenador aún no ha cargado ejercicios para hoy.";
+  else {
+    const td = today(); if (!c.routineChecks[td]) c.routineChecks[td] = {};
     lines.forEach((line, idx) => {
-      const row = document.createElement('label');
-      const checked = !!c.routineChecks[td][idx];
+      const row = document.createElement('label'); const checked = !!c.routineChecks[td][idx];
       row.className = 'ex-item' + (checked ? ' done' : '');
-      const cb = document.createElement('input');
-      cb.type = 'checkbox';
-      cb.checked = checked;
-      cb.onchange = () => {
-        c.routineChecks[td][idx] = cb.checked;
-        persist();
-      };
-      const sp = document.createElement('span');
-      sp.textContent = line;
-      row.append(cb, sp);
-      rBox.appendChild(row);
+      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = checked;
+      cb.onchange = () => { c.routineChecks[td][idx] = cb.checked; persist(); };
+      const sp = document.createElement('span'); sp.textContent = line;
+      row.append(cb, sp); rBox.appendChild(row);
     });
   }
-
   $('stFixedInfo').textContent = fixedText(c) || 'Aún no tienes un horario fijo configurado.';
-  const lg = $('stLogList'); lg.textContent = '';
-  fillLog(lg, c);
+  const lg = $('stLogList'); lg.textContent = ''; fillLog(lg, c);
 }
 
 $('bNavProg').onclick = () => { $('stTabProg').hidden=false; $('stTabCal').hidden=true; $('stTabHist').hidden=true; $('bNavProg').classList.add('on'); $('bNavCal').classList.remove('on'); $('bNavHist').classList.remove('on'); };
@@ -817,7 +626,6 @@ $('bNavHist').onclick = () => { $('stTabProg').hidden=true; $('stTabCal').hidden
 $('stCalPrev').onclick = () => { calM--; if(calM<0){calM=11;calY--;} renderStudentView(); };
 $('stCalNext').onclick = () => { calM++; if(calM>11){calM=0;calY++;} renderStudentView(); };
 
-/* ---------- LÓGICA DEL PANEL ENTRENADOR ---------- */
 let view='C';
 const GROUPS={A:['R','C','K','H','Y'],B:['X','N','A'],C:['T']},lastView={A:'R',B:'X',C:'T'};
 function setView(v){
@@ -878,30 +686,14 @@ function renderAdmin(){
 }
 
 $('saveRoutine').onclick = () => {
-  const c = cur();
-  c.routine = $('fRoutine').value;
-  c.routineChecks = {};
-  persist();
+  const c = cur(); c.routine = $('fRoutine').value; c.routineChecks = {}; persist();
   toast('Ejercicios enviados al iPhone de ' + (c.name || 'tu alumno') + ' ✓');
 };
 
 function addClient(){
-  if(state.clients.length >= MAX_ALUMNOS){
-    toast('Límite máximo de 20 alumnos alcanzado');
-    return;
-  }
+  if(state.clients.length >= MAX_ALUMNOS){ toast('Límite máximo de 20 alumnos alcanzado'); return; }
   const numAlumno = state.nextId++;
-  const c={
-    id: numAlumno,
-    name: 'Alumno ' + numAlumno,
-    loginId: 'alumno' + numAlumno,
-    loginPass: 'Gym' + (2025 + numAlumno) + '!',
-    accountCreated: false,
-    routine: '',
-    routineChecks: {},
-    base: state.price.sesiones, owed: 0, done: 0, halfs: 0, log: [], sess: [], abs: [], trip: null, end: '',
-    prof: {sex:'',age:'',w:'',h:'',gw:'',obj:'',freq:'3',nut:''}, wlog: [], packs: [], fixed: []
-  };
+  const c={ id: numAlumno, name: 'Alumno ' + numAlumno, loginId: 'alumno' + numAlumno, loginPass: 'Gym' + (2025 + numAlumno) + '!', accountCreated: false, routine: '', routineChecks: {}, base: state.price.sesiones, owed: 0, done: 0, halfs: 0, log: [], sess: [], abs: [], trip: null, end: '', prof: {sex:'',age:'',w:'',h:'',gw:'',obj:'',freq:'3',nut:''}, wlog: [], packs: [], fixed: [] };
   state.clients.push(c); state.sel=c.id; persist(); renderAdmin();
   toast('Alumno agregado (' + state.clients.length + '/' + MAX_ALUMNOS + ')');
 }
@@ -934,7 +726,6 @@ $('fBase').onchange=e=>{const c=cur();c.base=num(e.target.value,1,40);c.done=Mat
 $('fOwed').onchange=e=>{const c=cur();c.owed=num(e.target.value,0,20);c.done=Math.min(c.done,total(c));persist();renderAdmin();};
 $('fDone').onchange=e=>{const c=cur();c.done=Math.max(0,Math.min(total(c),Math.round((parseFloat(e.target.value)||0)*2)/2));c.log=[];c.sess=c.sess.filter(x=>x.n<Math.ceil(c.done));persist();renderAdmin();};
 
-/* ---------- RESUMEN, HORARIOS, ANÁLISIS, DOCUMENTOS ---------- */
 const pad2=n=>String(n).padStart(2,'0');
 const fmtLocal=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
 function addDays(ds,n){const d=new Date(ds+'T12:00:00');d.setDate(d.getDate()+n);return fmtLocal(d);}
