@@ -413,7 +413,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebas
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
-const ADMIN_EMAIL = "flaviosaavedrayape@gmail.com";
+const ADMIN_EMAIL = "fc.flaviocesar@outlook.es";
 const ID_DOMAIN = "@flaviofit.app";
 const MAX_ALUMNOS = 20;
 
@@ -534,7 +534,7 @@ $('lRegBtn').onclick = async () => {
     await createUserWithEmailAndPassword(auth, email, pass);
   } catch (err) {
     if (err.code === 'auth/email-already-in-use') {
-      $('lErr').textContent = "Tu cuenta ya existe. Si olvidaste la clave, usa el correo de restablecimiento de Gmail o pon una clave con símbolo (ej. Copernico2026!).";
+      $('lErr').textContent = "Tu cuenta ya existe. Presiona el botón verde grande 'Iniciar sesión'.";
     } else if (err.code === 'auth/weak-password' || err.code === 'auth/password-does-not-meet-requirements') {
       $('lErr').textContent = "Firebase pide mayúscula, minúscula, número y un símbolo (ej. Copernico2026!)";
     } else {
