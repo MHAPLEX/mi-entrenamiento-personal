@@ -167,7 +167,7 @@ textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(-
   <input id="lPass" class="linput" type="password" placeholder="Contraseña" autocomplete="current-password">
   <button id="lBtn" class="primary">Iniciar sesión</button>
   <button id="lRegBtn" class="ghost" style="width:100%;margin-top:10px;font-size:13px;border-color:var(--green-dim);color:var(--green)" hidden>Activar mi cuenta de Entrenador ahora ✓</button>
-  <p id="lErr" style="color:#e06b6b;font-size:12px;margin-top:12px" hidden></p>
+  <p id="lErr" style="color:#e06b6b;font-size:12px;margin-top:12px;line-height:1.4" hidden></p>
 </div>
 
 <!-- VISTA DEL ALUMNO (ESTILO APP IPHONE) -->
@@ -413,7 +413,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebas
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
-const ADMIN_EMAIL = "fc.flaviocesar@outlook.es";
+const ADMIN_EMAILS = ["fc.flaviocesar@outlook.es", "fc.flaviocesa@outlook.es", "flaviosaavedrayape@gmail.com"];
 const ID_DOMAIN = "@flaviofit.app";
 const MAX_ALUMNOS = 20;
 
@@ -513,17 +513,17 @@ const toAuthEmail = userOrEmail => {
   const v = (userOrEmail || '').trim().toLowerCase();
   return v.includes('@') ? v : cleanId(v) + ID_DOMAIN;
 };
+const isAdminEmail = e => ADMIN_EMAILS.includes((e || '').trim().toLowerCase());
 
-/* ---------- AUTENTICACIÓN (CON AUTO-ACTIVACIÓN PARA ENTRENADOR) ---------- */
+/* ---------- AUTENTICACIÓN CON DIAGNÓSTICO CLARO ---------- */
 $('lUser').oninput = () => {
-  const isCoach = $('lUser').value.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
-  $('lRegBtn').hidden = !isCoach;
+  $('lRegBtn').hidden = !isAdminEmail($('lUser').value);
 };
 
 $('lRegBtn').onclick = async () => {
   const email = $('lUser').value.trim();
   const pass = $('lPass').value;
-  if (email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return;
+  if (!isAdminEmail(email)) return;
   if (!pass || pass.length < 8) {
     $('lErr').textContent = "Escribe una contraseña de al menos 8 caracteres (ej. Copernico2026!)";
     $('lErr').hidden = false;
@@ -535,10 +535,10 @@ $('lRegBtn').onclick = async () => {
   } catch (err) {
     if (err.code === 'auth/email-already-in-use') {
       $('lErr').textContent = "Tu cuenta ya existe. Presiona el botón verde grande 'Iniciar sesión'.";
-    } else if (err.code === 'auth/weak-password' || err.code === 'auth/password-does-not-meet-requirements') {
-      $('lErr').textContent = "Firebase pide mayúscula, minúscula, número y un símbolo (ej. Copernico2026!)";
+    } else if (err.code === 'auth/unauthorized-domain') {
+      $('lErr').textContent = "Falta autorizar el dominio en Firebase: Authentication > Configuración > Dominios autorizados > Agregar 'mhaplex.github.io'";
     } else {
-      $('lErr').textContent = "Error: " + err.message;
+      $('lErr').textContent = "Error Firebase (" + err.code + "): " + err.message;
     }
     $('lErr').hidden = false;
   } finally {
@@ -554,11 +554,17 @@ $('lBtn').onclick = async () => {
   try {
     await signInWithEmailAndPassword(auth, toAuthEmail(rawUser), pass);
   } catch(err) {
-    if (rawUser.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
-      $('lRegBtn').hidden = false;
-      $('lErr').textContent = "Contraseña incorrecta o cuenta aún no creada. Si aún no la creaste, toca el botón verde de abajo.";
+    if (err.code === 'auth/unauthorized-domain') {
+      $('lErr').textContent = "Falta autorizar mhaplex.github.io en Firebase (Authentication > Configuración > Dominios autorizados).";
+    } else if (err.code === 'auth/invalid-credential' || err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password') {
+      if (isAdminEmail(rawUser)) {
+        $('lRegBtn').hidden = false;
+        $('lErr').textContent = "El usuario '" + rawUser + "' no coincide con la clave en Firebase. Verifica que el correo sea exacto (ej. fc.flaviocesar@outlook.es) o toca el botón verde de abajo para crearlo.";
+      } else {
+        $('lErr').textContent = "ID o contraseña incorrectos. Verifica con tu entrenador.";
+      }
     } else {
-      $('lErr').textContent = "ID o contraseña incorrectos. Verifica con tu entrenador.";
+      $('lErr').textContent = "Error Firebase (" + err.code + "): " + err.message;
     }
     $('lErr').hidden = false;
   } finally {
@@ -583,7 +589,7 @@ onAuthStateChanged(auth, (user) => {
 
   currentUser = user;
   $('loginScreen').hidden = true;
-  isAdmin = (user.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase();
+  isAdmin = isAdminEmail(user.email);
 
   unsubFirestore = onSnapshot(STATE_DOC, (snap) => {
     if (snap.exists()) {
